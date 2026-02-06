@@ -1,0 +1,17 @@
+# Configuração básica para um popup pequeno e bem posicionado
+font=Sans 12
+width=300
+height=100
+margin=10
+padding=10
+border-size=2
+border-radius=5
+background-color=#1a1b26
+text-color=#fefefe
+border-color=#7aa2f7
+layer=overlay
+anchor=top-right
+output=primary 
+default-timeout=10000
+ignore-timeout=1
+on-button-right=dismiss 

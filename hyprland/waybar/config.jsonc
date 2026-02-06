@@ -1,0 +1,99 @@
+{
+	"layer": "top", // Garante que a barra fique em cima das janelas
+	"position": "top", 
+	"height": 40,
+	"spacing": 4,
+	"modules-left": ["hyprland/workspaces", "hyprland/submap", "hyprland/window"],
+	"modules-right": ["tray", "network", "cpu", "memory", "temperature", "backlight", "pulseaudio", "battery", "clock"],
+
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "active-only": false,
+    "on-click": "activate",
+    "format": "{name}",
+    "persistent-workspaces": {
+      "*": 5 // Isso garante que os workspaces de 1 a 5 sempre apareçam
+    }
+  },
+
+	"hyprland/submap": {
+		"format": "<span style=\"italic\">{}</span>"
+	},
+
+	"hyprland/window": {
+		"format": "➜ {}",
+		"separate-outputs": true
+	},
+
+	"clock": {
+		"format": "{:%H:%M}",
+		"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+		"format-alt": "{:%Y-%m-%d}"
+	},
+
+	"battery": {
+		"states": {
+			"warning": 30,
+			"critical": 15
+		},
+		"format": "{icon} {capacity}%",
+		"format-charging": "{capacity}% 󰂄",
+		"format-plugged": "{capacity}% 󰂄",
+		"format-alt": "{time} {icon}",
+		"format-full": "{capacity}% 󱈑",
+		"format-icons": ["󱊡", "󱊢", "󱊣"]
+	},
+
+	"temperature": {
+	// Removido o hwmon-path fixo para evitar erro em hardwares diferentes
+	"critical-threshold": 80,
+	"format": "CPU {temperatureC}°C "
+	},
+
+	"network": {
+    // "interface": "wlp2s0", // Opcional: force a interface se tiver mais de uma
+    "format-wifi": "{icon} {essid}",
+    "format-ethernet": "󰈀 {ipaddr}",
+    "format-linked": "󰈀 {ifname} (No IP)",
+    "format-disconnected": "󰤮 Disconnected",
+    "format-alt": "{ifname}: {ipaddr}/{cidr}",
+    "tooltip-format": "{ifname} via {gwaddr} ",
+    "tooltip-format-wifi": "Sinal: {signalStrength}% | Download: {bandwidthDownBits} | Upload: {bandwidthUpBits}",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "on-click": "nm-connection-editor" // Abre a interface visual de redes ao clicar
+	},
+
+	"pulseaudio": {
+		"on-click": "pavucontrol",
+		"format": "{icon} {volume}%",
+		"format-muted": "󰖁 Muted",
+		"format-icons": {
+			"headphone": "",
+			"default": ["", "", ""]
+		}
+	},
+
+	"backlight": {
+		"format": "{icon} {percent}%",
+		"format-icons": ["󰃞", "󰃟", "󰃝", "󰃠"],
+		"on-scroll-up": "brightnessctl set +2%",
+		"on-scroll-down": "brightnessctl set 2%-"
+	},
+
+	"tray": {
+		"icon-size": 16,
+		"spacing": 10
+	}, 
+
+	"memory": {
+		"interval": 30,
+		"format": "RAM {used:0.1f}G"
+	},
+
+	"cpu": {
+		"interval": 10,
+		"format": "CPU {usage}%",
+		"max-length": 20
+	}
+}
