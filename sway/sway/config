@@ -1,0 +1,196 @@
+# Configuração do Sway traduzida do i3
+
+# Definir a tecla modificadora (Mod4 = Super/Windows)
+set $mod Mod4
+
+# Fonte (mantida, pois Pango é compatível)
+font pango:JetBrainsMono Nerd Font 12
+
+# Layout do teclado ThinkPad (substitui setxkbmap por configuração nativa do Sway)
+input type:keyboard {
+    xkb_model thinkpad
+    xkb_layout br
+    xkb_variant abnt2
+    xkb_options ctrl:swapcaps
+}
+
+# Barra de status (substitui Polybar por Waybar, mais nativo ao Wayland)
+exec_always --no-startup-id ~/.config/waybar/launch.sh
+
+# Captura de tela (substitui Flameshot por grim+slurp, nativos ao Wayland)
+exec_always --no-startup-id killall -q grim && grim -b
+bindsym Print exec "grim -g \"$(slurp)\" - | wl-copy"
+bindsym $mod+Shift+s exec --no-startup-id "grim -g \"$(slurp)\" - | wl-copy"
+
+# Bloqueio de tela (substitui dm-tool por swaylock)
+bindsym $mod+x exec --no-startup-id swaylock -i ~/Imagens/Wallpapers/spike_tokyonight.jpg
+
+# Atalhos para aplicativos
+bindsym $mod+shift+e exec nautilus ~
+exec nautilus --gapplication-service
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+
+bindsym $mod+b exec --no-startup-id vivaldi
+for_window [app_id="Vivaldi"] title="Picture in picture" floating enable
+
+# Wallpaper (substitui feh por swaybg)
+exec_always swaybg -i /usr/share/backgrounds/spike_tokyonight.jpg -m fill
+
+# Cores (mantidas, pois a sintaxe é a mesma)
+
+# Estilo das janelas
+client.focused          #7aa2f7 #7aa2f7 #ffffff #c0caf5 #7aa2f7
+client.focused_inactive #7aa2f7 #7aa2f7 #ffffff #c0caf5 #7aa2f7
+client.unfocused        #a9b1d6 #a9b1d6 #ffffff #c0caf5 #a9b2d6
+client.urgent           #f7768e #f7768e #ffffff #c0caf5 #f7768e
+client.placeholder      #7dcfff #7dcfff #ffffff #c0caf5 #7aa2f7
+client.background       $bg
+
+# Redshift (substitui por wlsunset, mais adequado para Wayland)
+exec_always --no-startup-id wlsunset -T 3000
+
+# Gaps (idêntico ao i3)
+gaps inner 10
+gaps outer 5
+smart_gaps on
+
+# Bordas (idêntico ao i3)
+for_window [app_id="^.*"] border pixel 2
+default_border pixel 0
+
+# Autostart do XDG (mantido, mas usando systemd para Wayland)
+exec --no-startup-id dex --autostart --environment sway
+
+# NetworkManager applet (mantido, nm-applet funciona com XWayland)
+exec --no-startup-id nm-applet
+
+# Controle de volume (substitui pactl por wpctl para PipeWire, padrão no Wayland)
+bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+
+bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-
+bindsym XF86AudioMute exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86AudioMicMute exec --no-startup-id wpctl set-mute @DEFAULT_SOURCE@ toggle
+
+# Controle de brilho (mantido, brightnessctl é compatível)
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +10%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 10%-
+
+# Modificador para arrastar janelas flutuantes
+floating_modifier $mod
+
+# Terminal
+bindsym $mod+Return exec kitty
+
+# Fechar janela
+bindsym $mod+q kill
+
+# Launcher (substitui dmenu por wofi)
+bindsym $mod+space exec --no-startup-id rofi -show drun
+
+# Mudar foco
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Mover janela
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Dividir horizontalmente
+bindsym $mod+c split h
+
+# Dividir verticalmente
+bindsym $mod+v split v
+
+# Modo fullscreen
+bindsym $mod+f fullscreen toggle
+
+# Alterar layout
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+t floating toggle
+
+# Alternar tiling/flutuante
+bindsym $mod+Shift+space floating toggle
+
+# Alternar foco entre tiling/flutuante
+bindsym $mod+z focus mode_toggle
+
+# Focar container pai
+bindsym $mod+a focus parent
+
+# Definir workspaces
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+set $ws10 "10"
+
+# Alternar para workspace
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# Mover container para workspace
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# Recarregar configuração
+bindsym $mod+Shift+c reload
+
+# Reiniciar Sway
+bindsym $mod+Shift+r restart
+
+# Modo de redimensionamento
+mode "resize" {
+    bindsym h resize shrink width 10 px or 10 ppt
+    bindsym j resize grow height 10 px or 10 ppt
+    bindsym k resize shrink height 10 px or 10 ppt
+    bindsym l resize grow width 10 px or 10 ppt
+
+    bindsym Left resize shrink width 10 px or 10 ppt
+    bindsym Down resize grow height 10 px or 10 ppt
+    bindsym Up resize shrink height 10 px or 10 ppt
+    bindsym Right resize grow width 10 px or 10 ppt
+
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+exec mako
